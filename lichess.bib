@@ -22,6 +22,20 @@
   affiliation   = {Chalmers University of Technology},
 }
 
+@misc{lin2026s1arenammmultimodaldecisionsleft,
+      title={S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1?}, 
+      author={Lang Lin and Tianyu Chen and Yi Gu and Yang Zhao and Xinran Song and Xinyang Liu and Jianpeng Cheng and Mingyuan Zhou},
+      year={2026},
+      eprint={2611.29773},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+abstract = {Perception systems often make discrete decisions: flag a hateful meme, predict whether a pedestrian will cross, detect a spoofed voice, or select the next move in a game. System-1 models, such as OneJev and Jev-Omni, read the media and return probabilities over the options in a single forward pass, while multimodal large language models (MLLMs) generate text. Which multimodal decisions can System-1 models handle, and where do MLLMs perform better? We introduce S1Arena-MM, a benchmark that gives every model the same decision requests and scores the probabilities it returns. It contains 51,060 questions across 94 tasks with image, video, and audio input, drawn from 94 public datasets and three program-generated ones. It also includes 102 closed-loop game environments that a model plays from screenshots; in real-time mode, the game continues while the model decides. We evaluate 33 open models: 12 System-1 models and 21 MLLMs read at the answer token. On static decisions, the best System-1 model leads the best MLLM by 4.9 percentage points on images and is within one point of it on video and audio. Post-training for decisions mainly improves the probabilities: on video, a System-1 model has a lower Brier score than the MLLM that it is post-trained from in 10 of 12 pairs. With up to 2,048 thought tokens per question, the most accurate MLLMs pass the best System-1 models only slightly, and thinking raises the Brier score of most MLLMs. Closed loops separate the models: three System-1 models built on a 27B MLLM reach 22.0-33.3% progression in BALROG, and no other model exceeds 9.7% with thinking off. In real-time GameWorld, latencies of up to 1.1 s per decision cause no measurable loss of progress for System-1 models.},
+code = {https://github.com/zhaoyang02/S1Arena-MM},
+affiliation = {UT Austin; Meta AI},
+dataset = {https://huggingface.co/datasets/Swindl/S1Arena-MM/tree/main/jevarena_img/img.game_board_twin},
+      url={https://arxiv.org/abs/2611.29773}, 
+}
+
 @article{adorjan:2025:statistical-analysis-of-hungarian-board-game-sales,
   title         = {Statistical Analysis of Hungarian Board Game Sales},
   author        = {Adorján, Balázs and Bednárik, Éva},
