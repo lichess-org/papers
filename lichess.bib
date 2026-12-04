@@ -11,18 +11,6 @@
   huggingface   = {https://huggingface.co/OpenSI/cognitive_AI_chess},
 }
 
-@misc{choudhury2026searchtreegroundedexplanationschess,
-      title={Search-Tree-Grounded Explanations for Chess}, 
-      author={Ahmed Nesar Tahsin Choudhury and Abdul Mohaimen Al Radi and Yu Tian and Md. Mosaddek Khan},
-      year={2026},
-      eprint={2611.36459},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-abstract = {Chess engines reliably identify strong moves but provide limited natural-language justification, whereas large language models (LLMs) communicate fluently but remain unreliable at chess search. We present TRACE-Chess, a training-free framework that separates search-based evidence discovery from explanation generation. Given a chess position, a chess engine constructs a search tree, which is augmented with human-plausible alternatives and reduced to a compact subgraph containing supporting and contrastive evidence. An LLM then transforms this evidence into an explanation through either recursive bottom-up aggregation or a lower-cost single-call approximation. We evaluate TRACE-Chess on a stratified benchmark of 100 Lichess puzzles using human assessment and LLM-as-a-judge evaluation. Relative to a position-only baseline, recursive generation improves aggregate human and LLM-as-a-judge scores by 6.6% and 12%, respectively. The single-call strategy achieves smaller gains but reduces token consumption by approximately 85%. These results show that structured engine search evidence can improve the accuracy and overall quality of LLM-generated chess explanations without additional training.},
-affiliation = { University of Dhaka; University of Central Florida},
-      url={https://arxiv.org/abs/2611.36459}, 
-}
-
 @thesis{adolfsson:2025:self-trained-engine-for-chess-variant,
   title         = {A self-trained engine for a chess variant},
   author        = {Adolfsson, Hannes and Lewis, David and Rahmn, Anton and Rajamäe, Sigge and Rungardt, Edvin and Tafani, Marco},
@@ -636,6 +624,18 @@ affiliation = { University of Dhaka; University of Central Florida},
   note          = {Final project for CS 224R Deep Reinforcement Learning, Spring 2025 https://cs224r.stanford.edu/projects/cs224r_final_projects.html},
   abstract      = {Traditional chess engines face a compelling dual challenge that significantly limits their practical utility for human chess education and training. First, engines like Stockfish, AlphaZero, and LeelaChess require computationally intensive tree-search algorithms, evaluating millions of positions per second to determine optimal moves. Second, and more critically, these systems fail to provide realistic opponents for human players across different skill levels. Current approaches create weaker opponents by simply limiting search depth, resulting in highly inconsistent play patterns that alternate unpredictably between brilliant strategic moves and inexplicable blunders--fundamentally unlike the systematic, consistent errors characteristic of human players at specific ELO ratings. This creates an unrealistic training environment where players practice against opponents that exhibit superhuman tactical vision followed by irrational mistakes, poorly preparing them for actual human competition.},
   affiliation   = {Stanford University},
+}
+
+@misc{choudhury:2026:search-tree-grounded-explanations-for-chess,
+  title         = {Search-Tree-Grounded Explanations for Chess},
+  author        = {Ahmed Nesar Tahsin Choudhury and Abdul Mohaimen Al Radi and Yu Tian and Md. Mosaddek Khan},
+  year          = {2026},
+  eprint        = {2611.36459},
+  url           = {https://arxiv.org/abs/2611.36459},
+  abstract      = {Chess engines reliably identify strong moves but provide limited natural-language justification, whereas large language models (LLMs) communicate fluently but remain unreliable at chess search. We present TRACE-Chess, a training-free framework that separates search-based evidence discovery from explanation generation. Given a chess position, a chess engine constructs a search tree, which is augmented with human-plausible alternatives and reduced to a compact subgraph containing supporting and contrastive evidence. An LLM then transforms this evidence into an explanation through either recursive bottom-up aggregation or a lower-cost single-call approximation. We evaluate TRACE-Chess on a stratified benchmark of 100 Lichess puzzles using human assessment and LLM-as-a-judge evaluation. Relative to a position-only baseline, recursive generation improves aggregate human and LLM-as-a-judge scores by 6.6% and 12%, respectively. The single-call strategy achieves smaller gains but reduces token consumption by approximately 85%. These results show that structured engine search evidence can improve the accuracy and overall quality of LLM-generated chess explanations without additional training.},
+  affiliation   = {University of Dhaka; University of Central Florida},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
 }
 
 @article{chowdhary:2023:quantifying-human-performance-in-chess,
