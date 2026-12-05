@@ -5,8 +5,12 @@ const isProduction = process.env.NODE_ENV === 'production';
 const nextConfig: NextConfig = {
   output: 'export',
   assetPrefix: isProduction ? './' : undefined,
-  devIndicators: false,
   reactCompiler: true,
+  devIndicators: false,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   turbopack: {
     rules: {
       '*.css': {
