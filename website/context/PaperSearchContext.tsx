@@ -1,6 +1,15 @@
 'use client';
 
-import { createContext, type PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  type PropsWithChildren,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import { type Paper, type RawPaper } from '~/lib/types';
 import { formatPaper, normalizeSearchText } from '~/lib/utils';
@@ -30,15 +39,60 @@ type PaperSearchProviderProps = PropsWithChildren<{
 }>;
 
 const PaperSearchContext = createContext<PaperSearchContextValue | null>(null);
+const SEARCH_CHANGE_EVENT = 'papers-search-change';
+type SearchParamUpdates = Partial<Record<'q' | 'type' | 'year' | 'sort', string>>;
+
+function subscribeToSearch(onStoreChange: () => void) {
+  window.addEventListener('popstate', onStoreChange);
+  window.addEventListener(SEARCH_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener('popstate', onStoreChange);
+    window.removeEventListener(SEARCH_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getSearchSnapshot() {
+  return window.location.search;
+}
+
+function getServerSearchSnapshot() {
+  return '';
+}
+
+function updateSearchParams(updates: SearchParamUpdates) {
+  const url = new URL(window.location.href);
+
+  for (const [key, value] of Object.entries(updates)) {
+    if (value) {
+      url.searchParams.set(key, value);
+    } else {
+      url.searchParams.delete(key);
+    }
+  }
+
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  window.dispatchEvent(new Event(SEARCH_CHANGE_EVENT));
+}
 
 export function PaperSearchProvider({ dataUrl, children, onClear }: PaperSearchProviderProps) {
   const [papersData, setPapersData] = useState<Paper[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [query, setQuery] = useState('');
-  const [typeFilter, setTypeFilter] = useState('');
-  const [yearFilter, setYearFilter] = useState('');
-  const [sortOrder, setSortOrder] = useState('newest');
+  const search = useSyncExternalStore(subscribeToSearch, getSearchSnapshot, getServerSearchSnapshot);
+  const searchParams = new URLSearchParams(search);
+  const query = searchParams.get('q') ?? '';
+  const typeFilter = searchParams.get('type') ?? '';
+  const yearFilter = searchParams.get('year') ?? '';
+  const sort = searchParams.get('sort');
+  const sortOrder = sort === 'oldest' || sort === 'title' ? sort : 'newest';
+  const setQuery = useCallback((value: string) => updateSearchParams({ q: value }), []);
+  const setTypeFilter = useCallback((value: string) => updateSearchParams({ type: value }), []);
+  const setYearFilter = useCallback((value: string) => updateSearchParams({ year: value }), []);
+  const setSortOrder = useCallback(
+    (value: string) => updateSearchParams({ sort: value === 'newest' ? '' : value }),
+    []
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -101,10 +155,7 @@ export function PaperSearchProvider({ dataUrl, children, onClear }: PaperSearchP
   const hasFilters = Boolean(normalizedQuery || typeFilter || yearFilter);
 
   const clearFilters = useCallback(() => {
-    setQuery('');
-    setTypeFilter('');
-    setYearFilter('');
-    setSortOrder('newest');
+    updateSearchParams({ q: '', type: '', year: '', sort: '' });
     onClear();
   }, [onClear]);
 
@@ -129,9 +180,13 @@ export function PaperSearchProvider({ dataUrl, children, onClear }: PaperSearchP
     }),
     [
       query,
+      setQuery,
       typeFilter,
+      setTypeFilter,
       yearFilter,
+      setYearFilter,
       sortOrder,
+      setSortOrder,
       types,
       years,
       papers,
