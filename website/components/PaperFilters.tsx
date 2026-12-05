@@ -1,14 +1,22 @@
 import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react/ssr';
-import { useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { usePaperSearch } from '~/context/PaperSearchContext';
 import { FOCUS_ACTIVE_CLASSES, LINK_HOVER_CLASSES } from '~/lib/style';
 import { formatPaperType, tw } from '~/lib/utils';
 
 import FilterSelect from './FilterSelect';
+import KeyboardKey from './KeyboardKey';
 
 export default function PaperFilters() {
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [pointerFocusedSearch, setPointerFocusedSearch] = useState(false);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const shortcutModifier = useSyncExternalStore(
+    () => () => {},
+    () => (/Mac|iPhone|iPad|iPod/.test(navigator.platform) ? 'Cmd' : 'Ctrl'),
+    () => ''
+  );
   const {
     query,
     setQuery,
@@ -27,6 +35,23 @@ export default function PaperFilters() {
     hasFilters,
     clearFilters,
   } = usePaperSearch();
+
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    }
+
+    window.addEventListener('keydown', focusSearch);
+    return () => window.removeEventListener('keydown', focusSearch);
+  }, []);
+
+  function clearSearch() {
+    setQuery('');
+    searchInputRef.current?.focus();
+  }
 
   return (
     <>
@@ -54,26 +79,57 @@ export default function PaperFilters() {
               pointerFocusedSearch ? 'outline-none' : FOCUS_ACTIVE_CLASSES
             )}
             id="paper-search"
+            ref={searchInputRef}
             autoComplete="off"
             type="text"
             value={query}
+            aria-keyshortcuts="Control+K Meta+K Escape"
+            onFocus={() => setIsSearchFocused(true)}
             onPointerDown={() => setPointerFocusedSearch(true)}
-            onBlur={() => setPointerFocusedSearch(false)}
+            onBlur={() => {
+              setIsSearchFocused(false);
+              setPointerFocusedSearch(false);
+            }}
             onChange={event => setQuery(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === 'Escape') {
+                event.preventDefault();
+                if (query) {
+                  clearSearch();
+                } else {
+                  searchInputRef.current?.blur();
+                }
+              }
+            }}
             placeholder="Search title, author, keyword…"
           />
+          {!isSearchFocused && shortcutModifier && (
+            <span className="text-muted pointer-events-none absolute top-3.5 right-3.5 z-1 inline-flex items-center gap-1 font-mono text-[10px] select-none max-sm:hidden">
+              <KeyboardKey>{shortcutModifier}</KeyboardKey>
+              <span aria-hidden="true" className="mb-px opacity-50">
+                +
+              </span>
+              <KeyboardKey>K</KeyboardKey>
+            </span>
+          )}
+          {isSearchFocused && (
+            <span className="text-muted pointer-events-none absolute top-3.5 right-3.5 z-1 hidden items-center gap-1 font-mono text-[10px] select-none max-sm:right-12.5 sm:inline-flex">
+              <KeyboardKey>Esc</KeyboardKey>
+            </span>
+          )}
           {query && (
             <button
               className={tw(
                 'text-muted absolute top-0 right-0 inline-flex h-11.5 w-11.5 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent',
                 'max-sm:h-11 max-sm:w-11',
+                'sm:hidden',
                 'hover:text-pencil',
                 FOCUS_ACTIVE_CLASSES,
                 'focus-visible:outline-offset-[-5px]'
               )}
               type="button"
               aria-label="Clear search"
-              onClick={() => setQuery('')}>
+              onClick={clearSearch}>
               <XIcon size={18} aria-hidden="true" />
             </button>
           )}
@@ -123,7 +179,10 @@ export default function PaperFilters() {
               LINK_HOVER_CLASSES
             )}
             type="button"
-            onClick={clearFilters}>
+            onClick={() => {
+              clearFilters();
+              searchInputRef.current?.focus();
+            }}>
             <XIcon size={14} aria-hidden="true" className="mt-px opacity-80" />
             Clear filters
           </button>
