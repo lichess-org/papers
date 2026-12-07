@@ -4,6 +4,8 @@ import { type Metadata } from 'next';
 import { Noto_Sans_Display, Roboto_Slab } from 'next/font/google';
 import { type PropsWithChildren } from 'react';
 
+import ThemeSync from '~/components/ThemeSync';
+
 const notoSansDisplay = Noto_Sans_Display({
   variable: '--font-noto-sans-display',
   subsets: ['latin'],
@@ -27,6 +29,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${notoSansDisplay.variable} ${robotoSlab.variable} h-full antialiased`}
       suppressHydrationWarning>
       <head>
@@ -48,6 +51,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
         />
       </head>
       <body className="bg-paper text-ink selection:text-ink flex min-h-full flex-col font-sans selection:bg-[#d9b8a7cc] dark:selection:bg-[#d9b8a755]">
+        <ThemeSync />
         {children}
       </body>
     </html>

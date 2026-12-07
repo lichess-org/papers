@@ -1,12 +1,12 @@
 import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react/ssr';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
+import KeyboardKey from '~/components/KeyboardKey';
 import { usePaperSearch } from '~/context/PaperSearchContext';
 import { FOCUS_ACTIVE_CLASSES, LINK_HOVER_CLASSES } from '~/lib/style';
 import { formatPaperType, tw } from '~/lib/utils';
 
 import FilterSelect from './FilterSelect';
-import KeyboardKey from './KeyboardKey';
 
 export default function PaperFilters() {
   const searchInputRef = useRef<HTMLInputElement>(null);

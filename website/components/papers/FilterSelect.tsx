@@ -1,8 +1,7 @@
 import { useId } from 'react';
 
+import Select from '~/components/Select';
 import { tw } from '~/lib/utils';
-
-import Select from './Select';
 
 type FilterSelectProps = {
   label: string;
