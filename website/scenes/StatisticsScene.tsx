@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import Footer from '~/components/Footer';
 import Header from '~/components/Header';
-import ResearchOverviewGraphic from '~/components/ResearchOverviewGraphic';
+import Hero from '~/components/Hero';
+import DistributionChart from '~/components/statistics/DistributionChart';
+import { calculateStatistics, type StatisticsSummary } from '~/lib/statistics';
 import { CONTENT_WRAPPER_CLASSES } from '~/lib/style';
-import { applyTheme } from '~/lib/theme';
+import { type RawPaper } from '~/lib/types';
 import { tw } from '~/lib/utils';
 
 type PaperLibraryProps = {
@@ -14,51 +16,112 @@ type PaperLibraryProps = {
 };
 
 export default function StatisticsScene({ dataUrl }: PaperLibraryProps) {
+  const [statistics, setStatistics] = useState<StatisticsSummary | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+
   useEffect(() => {
-    const root = document.documentElement;
-    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const controller = new AbortController();
 
-    function syncSystemTheme(event: MediaQueryList | MediaQueryListEvent = colorScheme) {
-      if ((root.dataset.themeMode ?? 'automatic') !== 'automatic') {
-        return;
+    async function loadStatistics() {
+      try {
+        const response = await fetch(dataUrl, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`Paper data request failed with status ${response.status}`);
+        }
+
+        const rawPapers = (await response.json()) as RawPaper[];
+        if (!Array.isArray(rawPapers)) {
+          throw new Error('Paper data response was not a list');
+        }
+
+        setStatistics(calculateStatistics(rawPapers));
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error('Failed to load paper statistics', error);
+          setLoadError(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
-
-      applyTheme('automatic', event.matches);
     }
 
-    syncSystemTheme();
-    colorScheme.addEventListener('change', syncSystemTheme);
-    return () => colorScheme.removeEventListener('change', syncSystemTheme);
-  }, []);
+    void loadStatistics();
+    return () => controller.abort();
+  }, [dataUrl]);
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className={tw('flex-1', CONTENT_WRAPPER_CLASSES)}>
-        <section
-          className={tw(
-            'border-rule relative isolate flex min-h-60 items-center justify-start gap-8 overflow-hidden border-b py-6',
-            'max-lg:min-h-[230px]',
-            'max-sm:min-h-0 max-sm:flex-col max-sm:items-start'
-          )}
-          aria-labelledby="page-title">
-          <div className="min-w-0 flex-1 max-sm:w-full">
-            <h1
-              id="page-title"
-              className={tw(
-                'font-slab m-0 text-[clamp(40px,5vw,65px)] leading-[1.04] font-semibold tracking-tight text-balance',
-                'max-sm:text-[clamp(38px,11vw,52px)]'
-              )}>
-              Lichess Bibliography
-            </h1>
-            <p className="text-muted mt-4 mb-0 leading-[1.6] max-sm:mt-3 max-sm:text-sm">
-              Publications that study Lichess, use Lichess data, or otherwise use or mention Lichess in a meaningful
-              way.
+        <Hero title="Statistics" subtitle="A closer look at the publications in the Lichess bibliography." />
+        <section className="pb-12" aria-labelledby="collection-title">
+          {isLoading ? (
+            <p className="text-muted border-rule m-0 border-b py-6 text-sm" role="status">
+              Loading statistics…
             </p>
-          </div>
-          <ResearchOverviewGraphic className="w-[30%] max-w-[340px] min-w-[250px] max-lg:min-w-[220px] max-sm:hidden max-sm:w-[52%]" />
+          ) : loadError ? (
+            <p className="text-muted border-rule m-0 border-b py-6 text-sm" role="alert">
+              Statistics could not be loaded. Refresh the page to try again.
+            </p>
+          ) : statistics ? (
+            <>
+              <dl className="border-rule m-0 grid grid-cols-2 border-b sm:grid-cols-4">
+                {[
+                  ['Papers', statistics.paperCount],
+                  ['Authors', statistics.authorCount],
+                  ['With code', statistics.papersWithCode],
+                  ['With datasets', statistics.papersWithDataset],
+                ].map(([label, value]) => (
+                  <div key={label} className="border-rule min-w-0 border-r p-4 first:pl-0 last:border-r-0">
+                    <dt className="text-muted text-sm">{label}</dt>
+                    <dd className="font-slab m-0 mt-1 text-2xl font-semibold tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {statistics.paperCount === 0 ? (
+                <p className="text-muted mt-6 text-sm">There are no papers to summarize yet.</p>
+              ) : (
+                <section className="pt-3" aria-labelledby="charts-title">
+                  <div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
+                    <DistributionChart
+                      title="Papers by year"
+                      description="Publication dates represented in the current catalog."
+                      data={statistics.papersByYear}
+                      tooltipValueSuffix=" papers"
+                    />
+                    <DistributionChart
+                      title="Publication types"
+                      description="How records are classified in the bibliography."
+                      data={statistics.publicationTypes}
+                      horizontal
+                    />
+                    <DistributionChart
+                      title="Most prolific authors"
+                      description="Authors appearing most often in the catalog."
+                      data={statistics.topAuthors}
+                      horizontal
+                    />
+                    <DistributionChart
+                      title="Frequent keywords"
+                      description="Keywords recorded for papers that include them."
+                      data={statistics.topKeywords}
+                      horizontal
+                    />
+                    <DistributionChart
+                      title="Leading affiliations"
+                      description="Institutions and organizations most often listed."
+                      data={statistics.topAffiliations}
+                      horizontal
+                    />
+                  </div>
+                </section>
+              )}
+            </>
+          ) : null}
         </section>
-        <section id="papers" className="scroll-mt-6 pt-2.5 pb-12" aria-labelledby="papers-title" />
       </main>
       <Footer />
     </div>

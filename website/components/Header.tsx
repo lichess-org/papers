@@ -35,7 +35,7 @@ export default function Header() {
         </a>
         <div className="flex items-center gap-8">
           <Link href="/" className={tw('text-lg', LINK_HOVER_CLASSES)}>
-            Papers index
+            Papers
           </Link>
           <Link href="/statistics" className={tw('text-lg', LINK_HOVER_CLASSES)}>
             Statistics

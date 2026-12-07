@@ -5,12 +5,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Footer from '~/components/Footer';
 import Header from '~/components/Header';
-import PaperFilters from '~/components/PaperFilters';
-import PaperResults from '~/components/PaperResults';
-import ResearchOverviewGraphic from '~/components/ResearchOverviewGraphic';
+import Hero from '~/components/Hero';
+import PaperFilters from '~/components/papers/PaperFilters';
+import PaperResults from '~/components/papers/PaperResults';
 import { PaperSearchProvider } from '~/context/PaperSearchContext';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
-import { applyTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
 
 type PaperLibraryProps = {
@@ -41,23 +40,6 @@ export default function HomeScene({ dataUrl }: PaperLibraryProps) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function syncSystemTheme(event: MediaQueryList | MediaQueryListEvent = colorScheme) {
-      if ((root.dataset.themeMode ?? 'automatic') !== 'automatic') {
-        return;
-      }
-
-      applyTheme('automatic', event.matches);
-    }
-
-    syncSystemTheme();
-    colorScheme.addEventListener('change', syncSystemTheme);
-    return () => colorScheme.removeEventListener('change', syncSystemTheme);
-  }, []);
-
   function toggleExpanded(paperId: string) {
     setExpandedId(expandedId === paperId ? null : paperId);
   }
@@ -70,29 +52,10 @@ export default function HomeScene({ dataUrl }: PaperLibraryProps) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className={tw('flex-1', CONTENT_WRAPPER_CLASSES)}>
-        <section
-          className={tw(
-            'border-rule relative isolate flex min-h-60 items-center justify-start gap-8 overflow-hidden border-b py-6',
-            'max-lg:min-h-[230px]',
-            'max-sm:min-h-0 max-sm:flex-col max-sm:items-start'
-          )}
-          aria-labelledby="page-title">
-          <div className="min-w-0 flex-1 max-sm:w-full">
-            <h1
-              id="page-title"
-              className={tw(
-                'font-slab m-0 text-[clamp(40px,5vw,65px)] leading-[1.04] font-semibold tracking-tight text-balance',
-                'max-sm:text-[clamp(38px,11vw,52px)]'
-              )}>
-              Lichess Bibliography
-            </h1>
-            <p className="text-muted mt-4 mb-0 leading-[1.6] max-sm:mt-3 max-sm:text-sm">
-              Publications that study Lichess, use Lichess data, or otherwise use or mention Lichess in a meaningful
-              way.
-            </p>
-          </div>
-          <ResearchOverviewGraphic className="w-[30%] max-w-[340px] min-w-[250px] max-lg:min-w-[220px] max-sm:hidden max-sm:w-[52%]" />
-        </section>
+        <Hero
+          title="Lichess Bibliography"
+          subtitle="Publications that study Lichess, use Lichess data, or otherwise use or mention Lichess in a meaningful way."
+        />
         <PaperSearchProvider dataUrl={dataUrl} onClear={clearExpandedId}>
           <section id="papers" className="scroll-mt-6 pt-2.5 pb-12" aria-labelledby="papers-title">
             <div ref={papersStickySentinelRef} className="h-px" aria-hidden="true" />
