@@ -29,6 +29,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${notoSansDisplay.variable} ${robotoSlab.variable} h-full antialiased`}
       suppressHydrationWarning>
       <head>
