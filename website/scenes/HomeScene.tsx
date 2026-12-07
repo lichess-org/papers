@@ -1,22 +1,16 @@
 'use client';
 
-import {
-  ArrowUpIcon,
-  ArrowUpRightIcon,
-  CircleHalfIcon,
-  GithubLogoIcon,
-  MoonIcon,
-  SunIcon,
-} from '@phosphor-icons/react/ssr';
+import { ArrowUpIcon } from '@phosphor-icons/react/ssr';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import LichessLogo from '~/components/LichessLogo';
+import Footer from '~/components/Footer';
+import Header from '~/components/Header';
 import PaperFilters from '~/components/PaperFilters';
 import PaperResults from '~/components/PaperResults';
 import ResearchOverviewGraphic from '~/components/ResearchOverviewGraphic';
 import { PaperSearchProvider } from '~/context/PaperSearchContext';
-import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES, LINK_HOVER_CLASSES } from '~/lib/style';
-import { applyTheme, toggleTheme } from '~/lib/theme';
+import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
+import { applyTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
 
 type PaperLibraryProps = {
@@ -74,58 +68,7 @@ export default function HomeScene({ dataUrl }: PaperLibraryProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header
-        id="top"
-        className={tw(
-          'border-rule flex h-18 items-center justify-between border-b',
-          'max-sm:h-15.5',
-          CONTENT_WRAPPER_CLASSES
-        )}>
-        <a
-          className={tw(
-            'text-ink inline-flex items-center gap-2.5 rounded-sm text-2xl font-medium tracking-tight',
-            'max-sm:text-base',
-            LINK_HOVER_CLASSES,
-            'focus-visible:outline-offset-4'
-          )}
-          href="https://lichess.org"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Lichess Bibliography">
-          <LichessLogo className="h-8 max-sm:h-5" />
-          <span>
-            lichess<span className="text-muted">.org</span>
-          </span>
-        </a>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Cycle color theme"
-            onClick={toggleTheme}
-            className={tw(
-              'text-muted inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0',
-              'hover:text-pencil',
-              FOCUS_ACTIVE_CLASSES
-            )}>
-            <CircleHalfIcon size={20} className="theme-toggle-icon theme-toggle-icon-automatic" aria-hidden="true" />
-            <SunIcon size={20} className="theme-toggle-icon theme-toggle-icon-light" aria-hidden="true" />
-            <MoonIcon size={20} className="theme-toggle-icon theme-toggle-icon-dark" aria-hidden="true" />
-          </button>
-          <a
-            href="https://github.com/lichess-org/papers"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={tw(
-              'text-muted inline-flex h-10 items-center gap-1.5 rounded-sm text-sm',
-              'max-sm:text-xs',
-              'hover:text-pencil',
-              FOCUS_ACTIVE_CLASSES
-            )}>
-            <GithubLogoIcon size={20} />
-            GitHub
-          </a>
-        </div>
-      </header>
+      <Header />
       <main className={tw('flex-1', CONTENT_WRAPPER_CLASSES)}>
         <section
           className={tw(
@@ -188,34 +131,7 @@ export default function HomeScene({ dataUrl }: PaperLibraryProps) {
           </section>
         </PaperSearchProvider>
       </main>
-      <footer
-        className={tw(
-          'border-rule text-muted grid min-h-16 grid-cols-3 items-center justify-between gap-x-5 gap-y-2 border-t',
-          'max-sm:grid-cols-1 max-sm:py-4 max-sm:text-center max-sm:text-[10px]',
-          CONTENT_WRAPPER_CLASSES
-        )}>
-        <a
-          href="#top"
-          className={tw(
-            'text-ink font-slab rounded-sm text-left text-sm font-bold max-sm:text-center',
-            FOCUS_ACTIVE_CLASSES
-          )}>
-          Lichess Bibliography
-        </a>
-        <LichessLogo className="mx-auto size-7 opacity-40 max-sm:order-3 max-sm:mt-2" />
-        <a
-          href="https://github.com/lichess-org/papers/blob/main/CONTRIBUTING.md"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={tw(
-            'group inline-flex items-center justify-end gap-0.5 rounded-sm text-xs',
-            'hover:text-pencil',
-            FOCUS_ACTIVE_CLASSES
-          )}>
-          If we missed your work, feel free to open an issue or submit a PR.
-          <ArrowUpRightIcon size={13} className="text-muted/80 group-hover:text-pencil/80 shrink-0 max-sm:hidden" />
-        </a>
-      </footer>
+      <Footer />
     </div>
   );
 }
