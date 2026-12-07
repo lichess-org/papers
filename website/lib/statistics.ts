@@ -48,6 +48,15 @@ function splitValues(value: string, separator: RegExp) {
   return values;
 }
 
+function normalizeAuthorName(author: string) {
+  const parts = author.split(',').map(part => part.trim().replace(/\s+/g, ' '));
+  if (!parts[1]) {
+    return parts[0] ?? '';
+  }
+
+  return [parts[1], parts[0], ...parts.slice(2)].filter(Boolean).join(' ');
+}
+
 export function calculateStatistics(papers: RawPaper[]): StatisticsSummary {
   const authors = new Set<string>();
   const papersByYear = new Map<string, number>();
@@ -62,11 +71,11 @@ export function calculateStatistics(papers: RawPaper[]): StatisticsSummary {
     increment(papersByYear, getField(paper, 'year'));
     increment(publicationTypes, formatPaperType(paper.entryType));
 
-    const paperAuthors: string[] = [];
-    for (const author of getField(paper, 'author').split(/\s+and\s+/i)) {
-      const name = author.trim();
-      if (name) {
-        paperAuthors.push(name);
+    const paperAuthors = new Set<string>();
+    for (const author of splitValues(getField(paper, 'author'), /\s+and\s+/i)) {
+      const normalizedAuthor = normalizeAuthorName(author);
+      if (normalizedAuthor) {
+        paperAuthors.add(normalizedAuthor);
       }
     }
 
@@ -91,6 +100,17 @@ export function calculateStatistics(papers: RawPaper[]): StatisticsSummary {
     if (getField(paper, 'dataset')) {
       papersWithDataset += 1;
     }
+  }
+
+  const googleMatch = [...affiliationCounts].filter(([name]) => /^(google|deepmind|google deepmind)$/i.test(name));
+
+  if (googleMatch.some(([name]) => /google/i.test(name)) && googleMatch.some(([name]) => /deepmind/i.test(name))) {
+    const total = googleMatch.reduce((sum, [name, count]) => {
+      affiliationCounts.delete(name);
+      return sum + count;
+    }, 0);
+
+    affiliationCounts.set('Google DeepMind', total);
   }
 
   const yearlyData = [...papersByYear]
