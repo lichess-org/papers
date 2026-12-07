@@ -102,18 +102,21 @@ export default function StatisticsScene({ dataUrl }: PaperLibraryProps) {
                       title="Most prolific authors"
                       description="Authors appearing most often in the catalog."
                       data={statistics.topAuthors}
+                      tooltipValueSuffix=" papers"
                       horizontal
                     />
                     <DistributionChart
                       title="Frequent keywords"
                       description="Keywords recorded for papers that include them."
                       data={statistics.topKeywords}
+                      tooltipValueSuffix=" papers"
                       horizontal
                     />
                     <DistributionChart
                       title="Leading affiliations"
                       description="Institutions and organizations most often listed."
                       data={statistics.topAffiliations}
+                      tooltipValueSuffix=" papers"
                       horizontal
                     />
                   </div>
