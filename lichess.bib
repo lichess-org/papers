@@ -11,6 +11,21 @@
   huggingface   = {https://huggingface.co/OpenSI/cognitive_AI_chess},
 }
 
+@ARTICLE{11816551,
+  author={Ramos, Jes´us Armando Mendoza},
+  journal={IEEE Transactions on Games}, 
+  title={Learning Chess Position Representations via Previous-Move Prediction}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-9},
+  abstract={We introduce previous-move pretraining, a self supervised chess representation method based on a novel pretext task: predict the previous move that produced a given position. The task uses the transitions recorded in games as supervision, without engine evaluations. A six-block convolutional neural network (2.3 million parameters) trained on 25.3 million pairs from 2400+ Elo Lichess games reaches 40.4% top-1 accuracy on a classification task over 1,928 moves encoded in Universal Chess Interface notation; a deduplicated variant (22.56 million distinct position–previous-move pairs) reaches 35.0%, showing substantial accuracy survives removal of exact pair repetition. An empirical-Bayes analysis estimates a ceiling of 73.4% (ˆκ = 0.38); stronger shrinkage yields much lower ceilings (for example, 14.9% at κ = 10), illustrating the sensitivity of this estimate to the prior. Concept probes show that the frozen 256-dimensional embedding supports chess-concept and skill readout. On the full 1,932-move vocabulary, fine-tuning with 32,000 training pairs for eight epochs reaches 5.74±0.37% test accuracy with pretraining and 2.97±0.59% from scratch across three splits. Whether this advantage persists with more data or training remains unknown.},
+  keywords={Games;Modeling;Training;Probes;Convolutional neural networks;Labeling;Materials;Accuracy;Turning;Learning (artificial intelligence);Representation Learning;Self-Supervised Learning;Chess;Pretext Task;Concept Probing},
+  doi={10.1109/TG.2026.3758531},
+  ISSN={2475-1510},
+  month={},}
+
+
 @thesis{adolfsson:2025:self-trained-engine-for-chess-variant,
   title         = {A self-trained engine for a chess variant},
   author        = {Adolfsson, Hannes and Lewis, David and Rahmn, Anton and Rajamäe, Sigge and Rungardt, Edvin and Tafani, Marco},
