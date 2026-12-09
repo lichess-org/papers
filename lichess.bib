@@ -22,19 +22,6 @@
   affiliation   = {Chalmers University of Technology},
 }
 
-@misc{dahl2026dataisolatedagentharnessanalytical,
-      title={A Data-Isolated Agent Harness for Analytical Workflows}, 
-      author={Fredrik A. Dahl},
-      year={2026},
-      eprint={2611.39978},
-      archivePrefix={arXiv},
-abstract = {Externally hosted language models can help develop analyses even when the data and results must remain local. We present an agent harness that separates the construction of an analytical procedure from its execution on private data. One model role specifies the task in dialogue with the user, while another explores tool calls against an empty database created from an approved schema. The host freezes the operations required to produce the selected outputs into a parameterized pipeline. Execution on private data, including reporting and export, requires no model calls. A third model role, without tool access, supports minor revisions to the pipeline. The fixed sequence of operations can be inspected and reused, while SQL and the tools handle data-dependent computation.
-We demonstrate the generic harness in a chess case study by supplying a chess database, domain-specific tools exposed through the Model Context Protocol (MCP) and Skills, without modifying the harness itself. Chess was chosen for its analytical complexity, the availability of large public game collections, and its comparatively low privacy risks. Two applications use the author's own games: an analysis of game outcomes stratified by the evaluation of the first pawn-ending position, and the preparation of a dataset for subsequent analysis. The resulting pipelines illustrate how the same construction and replay mechanism supports both statistical analysis and research data preparation.},
-affiliation = {Norwegian Computing Center},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2611.39978}, 
-}
-
 @article{adorjan:2025:statistical-analysis-of-hungarian-board-game-sales,
   title         = {Statistical Analysis of Hungarian Board Game Sales},
   author        = {Adorján, Balázs and Bednárik, Éva},
@@ -847,6 +834,18 @@ affiliation = {Norwegian Computing Center},
   keywords      = {Wage Gap, Language Premium, Online Coaching, Freelance, Chess},
   affiliation   = {HSE University; New Economic School; SKOLKOVO School of Management},
   pdf           = {https://www.nes.ru/files/Preprints-resh/WP296.pdf},
+}
+
+@misc{dahl:2026:data-isolated-agent-harness-for-analytical-workflows,
+  title         = {A Data-Isolated Agent Harness for Analytical Workflows},
+  author        = {Fredrik A. Dahl},
+  year          = {2026},
+  eprint        = {2611.39978},
+  url           = {https://arxiv.org/abs/2611.39978},
+  abstract      = {Externally hosted language models can help develop analyses even when the data and results must remain local. We present an agent harness that separates the construction of an analytical procedure from its execution on private data. One model role specifies the task in dialogue with the user, while another explores tool calls against an empty database created from an approved schema. The host freezes the operations required to produce the selected outputs into a parameterized pipeline. Execution on private data, including reporting and export, requires no model calls. A third model role, without tool access, supports minor revisions to the pipeline. The fixed sequence of operations can be inspected and reused, while SQL and the tools handle data-dependent computation. We demonstrate the generic harness in a chess case study by supplying a chess database, domain-specific tools exposed through the Model Context Protocol (MCP) and Skills, without modifying the harness itself. Chess was chosen for its analytical complexity, the availability of large public game collections, and its comparatively low privacy risks. Two applications use the author's own games: an analysis of game outcomes stratified by the evaluation of the first pawn-ending position, and the preparation of a dataset for subsequent analysis. The resulting pipelines illustrate how the same construction and replay mechanism supports both statistical analysis and research data preparation.},
+  affiliation   = {Norwegian Computing Center},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.AI},
 }
 
 @inproceedings{das:2020:leveraging-rationales-to-improve-human-task-performance,
