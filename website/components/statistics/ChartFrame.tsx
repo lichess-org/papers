@@ -12,6 +12,7 @@ type Props = PropsWithChildren<{
   data: StatisticDatum[];
   horizontal?: boolean;
   tooltipValueSuffix?: string;
+  hideMaximumTick?: boolean;
 }>;
 
 const chartTheme = buildChartTheme({
@@ -50,8 +51,7 @@ function formatCountTick(value: number | { valueOf(): number } | undefined) {
   return String(Math.round(Number(value)));
 }
 
-function getCountTickValues(data: StatisticDatum[]) {
-  const maximum = data.reduce((result, point) => Math.max(result, point.value), 0);
+function getCountTickValues(maximum: number) {
   if (maximum === 0) {
     return [];
   }
@@ -81,11 +81,13 @@ export default function ChartFrame({
   data,
   horizontal = false,
   tooltipValueSuffix = '',
+  hideMaximumTick = false,
   children,
 }: Props) {
   const height = horizontal ? Math.max(300, data.length * 31 + 48) : 292;
   const chartLabel = `${title}. ${data.map(point => `${point.label}: ${point.value}`).join('; ')}`;
-  const countTickValues = getCountTickValues(data);
+  const maximumValue = data.reduce((result, point) => Math.max(result, point.value), 0);
+  const countTickValues = getCountTickValues(maximumValue).filter(value => !hideMaximumTick || value !== maximumValue);
 
   return (
     <figure className="m-0 min-w-0 pt-6">
@@ -107,7 +109,11 @@ export default function ChartFrame({
                     : { top: 8, right: 12, bottom: 34, left: 42 }
                 }
                 theme={chartTheme}
-                xScale={horizontal ? { type: 'linear', zero: true, nice: true } : { type: 'band', paddingInner: 0.3 }}
+                xScale={
+                  horizontal
+                    ? { type: 'linear', domain: [0, Math.max(1, maximumValue * 1.05)], zero: true }
+                    : { type: 'band', paddingInner: 0.3 }
+                }
                 yScale={horizontal ? { type: 'band', paddingInner: 0.28 } : { type: 'linear', zero: true, nice: true }}
                 accessibilityLabel={chartLabel}>
                 {horizontal ? (

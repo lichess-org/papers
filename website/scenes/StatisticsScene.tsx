@@ -56,7 +56,10 @@ export default function StatisticsScene({ dataUrl }: PaperLibraryProps) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className={tw('flex-1', CONTENT_WRAPPER_CLASSES)}>
-        <Hero title="Statistics" subtitle="A closer look at the publications in the Lichess bibliography." />
+        <Hero
+          title="Bibliography Statistics"
+          subtitle="A closer look at the publications in the Lichess bibliography papers set."
+        />
         <section className="pb-12" aria-labelledby="collection-title">
           {isLoading ? (
             <p className="text-muted border-rule m-0 border-b py-6 text-sm" role="status">
@@ -97,6 +100,7 @@ export default function StatisticsScene({ dataUrl }: PaperLibraryProps) {
                       description="How records are classified in the bibliography."
                       data={statistics.publicationTypes}
                       horizontal
+                      hideMaximumTick
                     />
                     <DistributionChart
                       title="Most prolific authors"
@@ -107,7 +111,7 @@ export default function StatisticsScene({ dataUrl }: PaperLibraryProps) {
                     />
                     <DistributionChart
                       title="Frequent keywords"
-                      description="Keywords recorded for papers that include them."
+                      description="Most often used keywords for listed papers."
                       data={statistics.topKeywords}
                       tooltipValueSuffix=" papers"
                       horizontal

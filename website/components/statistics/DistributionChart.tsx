@@ -13,9 +13,17 @@ type Props = {
   data: StatisticDatum[];
   horizontal?: boolean;
   tooltipValueSuffix?: string;
+  hideMaximumTick?: boolean;
 };
 
-export default function DistributionChart({ title, description, data, horizontal = false, tooltipValueSuffix }: Props) {
+export default function DistributionChart({
+  title,
+  description,
+  data,
+  horizontal = false,
+  tooltipValueSuffix,
+  hideMaximumTick,
+}: Props) {
   const gradientId = `distribution-bar-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   if (!data.length) {
@@ -30,7 +38,8 @@ export default function DistributionChart({ title, description, data, horizontal
       description={description}
       data={data}
       horizontal={horizontal}
-      tooltipValueSuffix={tooltipValueSuffix}>
+      tooltipValueSuffix={tooltipValueSuffix}
+      hideMaximumTick={hideMaximumTick}>
       <defs>
         <linearGradient id={gradientId} x1="0%" y1={horizontal ? '0%' : '100%'} x2={horizontal ? '100%' : '0%'} y2="0%">
           <stop offset="0%" stopColor="var(--pencil)" stopOpacity={0.75} />
