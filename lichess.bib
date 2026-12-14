@@ -11,20 +11,6 @@
   huggingface   = {https://huggingface.co/OpenSI/cognitive_AI_chess},
 }
 
-@misc{litman2026strongchessaisalike,
-      title={All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis}, 
-      author={David Litman and Terrence J. Sejnowski},
-      year={2026},
-      eprint={2612.09309},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-abstract = {The Platonic Representation Hypothesis posits that as neural networks become more capable, their internal representations converge toward a shared model of the world that generated their data, regardless of architectures, objectives, or modalities. Chess is a natural testbed: positions have ground truth value, and public models differ widely in training data, training objective (human imitation, self-play, distillation), architecture (square-token transformers, a convolutional network, a transformer that reads the position as text), and size. We began with the hypothesis that outcome-trained networks would build better machinery to recognize tempting blunders than imitation-trained ones. This prediction failed. The decodability of blunders from a model's activations follows playing strength, not training regime. We then directly tested the convergence of representations: (i) In middle layers, nearest neighbors are shared by each pair of models. (ii) A single learned linear map stitches the early layers of one model into the late layers of another, including a convolutional neural network stitched with a transformer, and the stitched models remain strong. (iii) Highly similar attention heads are learned independently across square-token transformers. (iv) Two networks with different architectures and data grow increasingly aligned with each other as they train. Together, these results indicate that strong chess models, however built, converge on a shared internal representation of the board, evidence for the Platonic Hypothesis in a controlled domain. Whether expert human brains converge on the same representations is an important open question, with early brain imaging evidence suggesting they do.},
-affiliation = {Salk Institute for Biological Studies; UC San Diego},
-code = {https://github.com/David-31415/Sejnowski_Litman,https://github.com/chessformer-lens/chessformer_lens},
-dataset = {https://github.com/David-31415/Sejnowski_Litman/tree/main/data},
-      url={https://arxiv.org/abs/2612.09309}, 
-}
-
 @thesis{adolfsson:2025:self-trained-engine-for-chess-variant,
   title         = {A self-trained engine for a chess variant},
   author        = {Adolfsson, Hannes and Lewis, David and Rahmn, Anton and Rajamäe, Sigge and Rungardt, Edvin and Tafani, Marco},
@@ -2283,6 +2269,20 @@ dataset = {https://github.com/David-31415/Sejnowski_Litman/tree/main/data},
   affiliation   = {Sber AI; Moscow Institute of Physics and Technology; Skolkovo Institute of Science and Technology; Artificial Intelligence Research Institute},
   code          = {https://github.com/artem-lepin-ml/chess-fraud},
   dataset       = {https://huggingface.co/datasets/artemlepin/chess-fraud},
+}
+
+@misc{litman:2026:all-strong-chess-ais-are-alike-evidence-for-platonic-representation-hypothesis,
+  title         = {All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis},
+  author        = {David Litman and Terrence J. Sejnowski},
+  year          = {2026},
+  eprint        = {2612.09309},
+  url           = {https://arxiv.org/abs/2612.09309},
+  abstract      = {The Platonic Representation Hypothesis posits that as neural networks become more capable, their internal representations converge toward a shared model of the world that generated their data, regardless of architectures, objectives, or modalities. Chess is a natural testbed: positions have ground truth value, and public models differ widely in training data, training objective (human imitation, self-play, distillation), architecture (square-token transformers, a convolutional network, a transformer that reads the position as text), and size. We began with the hypothesis that outcome-trained networks would build better machinery to recognize tempting blunders than imitation-trained ones. This prediction failed. The decodability of blunders from a model's activations follows playing strength, not training regime. We then directly tested the convergence of representations: (i) In middle layers, nearest neighbors are shared by each pair of models. (ii) A single learned linear map stitches the early layers of one model into the late layers of another, including a convolutional neural network stitched with a transformer, and the stitched models remain strong. (iii) Highly similar attention heads are learned independently across square-token transformers. (iv) Two networks with different architectures and data grow increasingly aligned with each other as they train. Together, these results indicate that strong chess models, however built, converge on a shared internal representation of the board, evidence for the Platonic Hypothesis in a controlled domain. Whether expert human brains converge on the same representations is an important open question, with early brain imaging evidence suggesting they do.},
+  affiliation   = {Salk Institute for Biological Studies; UC San Diego},
+  code          = {https://github.com/David-31415/Sejnowski_Litman,https://github.com/chessformer-lens/chessformer_lens},
+  dataset       = {https://github.com/David-31415/Sejnowski_Litman/tree/main/data},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.AI},
 }
 
 @misc{litman:2026:increasing-skill-level-recruits-deeper-attention-layers-in-frozen-chess-transformer,
