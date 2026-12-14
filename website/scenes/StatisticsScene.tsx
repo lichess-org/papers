@@ -71,16 +71,23 @@ export default function StatisticsScene({ dataUrl }: PaperLibraryProps) {
             </p>
           ) : statistics ? (
             <>
-              <dl className="border-rule m-0 grid grid-cols-2 border-b sm:grid-cols-4">
+              <dl className="border-rule m-0 grid grid-cols-2 md:grid-cols-5 md:border-b">
                 {[
                   ['Papers', statistics.paperCount],
                   ['Authors', statistics.authorCount],
+                  ['Institutions', statistics.institutionCount],
                   ['With code', statistics.papersWithCode],
                   ['With datasets', statistics.papersWithDataset],
                 ].map(([label, value]) => (
-                  <div key={label} className="border-rule min-w-0 border-r p-4 first:pl-0 last:border-r-0">
+                  <div
+                    key={label}
+                    className={tw(
+                      'border-rule min-w-0 border-r p-4',
+                      'max-md:border-b max-md:nth-[2n]:border-r-0 max-md:nth-[2n-1]:border-r',
+                      'md:first:pl-0 md:last:border-r-0'
+                    )}>
                     <dt className="text-muted text-sm">{label}</dt>
-                    <dd className="font-slab m-0 mt-1 text-2xl font-semibold tabular-nums">{value}</dd>
+                    <dd className="font-slab m-0 mt-1 text-2xl font-bold tabular-nums">{value}</dd>
                   </div>
                 ))}
               </dl>
