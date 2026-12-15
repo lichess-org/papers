@@ -18,7 +18,11 @@ for (const { error } of library.errors) {
 const entries = library.entries.map(({ key, type, fields }) => ({
   id: key,
   entryType: type,
-  fields: Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, value.replaceAll(DOLLAR, '$')])),
+  fields: Object.fromEntries(
+    Object.entries(fields)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+      .map(([name, value]) => [name, value.replaceAll(DOLLAR, '$')])
+  ),
 }));
 
 await Bun.write(output, `${JSON.stringify(entries, null, 2)}\n`);

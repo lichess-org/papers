@@ -9,6 +9,7 @@ export type StatisticDatum = {
 export type StatisticsSummary = {
   paperCount: number;
   authorCount: number;
+  institutionCount: number;
   papersWithCode: number;
   papersWithDataset: number;
   yearRange: string;
@@ -59,6 +60,7 @@ function normalizeAuthorName(author: string) {
 
 export function calculateStatistics(papers: RawPaper[]): StatisticsSummary {
   const authors = new Set<string>();
+  const institutions = new Set<string>();
   const papersByYear = new Map<string, number>();
   const publicationTypes = new Map<string, number>();
   const authorCounts = new Map<string, number>();
@@ -100,6 +102,12 @@ export function calculateStatistics(papers: RawPaper[]): StatisticsSummary {
     if (getField(paper, 'dataset')) {
       papersWithDataset += 1;
     }
+
+    for (const affiliation of splitValues(getField(paper, 'affiliation'), /;/)) {
+      if (affiliation.toLowerCase() !== 'independent') {
+        institutions.add(/google|deepmind/i.test(affiliation) ? 'Google DeepMind' : affiliation);
+      }
+    }
   }
 
   const googleMatch = [...affiliationCounts].filter(([name]) => /^(google|deepmind|google deepmind)$/i.test(name));
@@ -120,6 +128,7 @@ export function calculateStatistics(papers: RawPaper[]): StatisticsSummary {
   return {
     paperCount: papers.length,
     authorCount: authors.size,
+    institutionCount: institutions.size,
     papersWithCode,
     papersWithDataset,
     yearRange: yearlyData.length ? `${yearlyData[0].label}–${yearlyData[yearlyData.length - 1].label}` : '—',

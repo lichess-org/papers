@@ -43,8 +43,8 @@ function axisLabelProps() {
   };
 }
 
-function truncateLabel(value: string) {
-  return value.length > 25 ? `${value.slice(0, 13)}…` : value;
+function truncateLabel(value: string, maxLength: number) {
+  return value.length > maxLength ? `${value.slice(0, maxLength - 1)}…` : value;
 }
 
 function formatCountTick(value: number | { valueOf(): number } | undefined) {
@@ -61,8 +61,7 @@ function getCountTickValues(maximum: number) {
   const normalizedStep = roughStep / magnitude;
   const stepFactor = normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10;
   const step = Math.max(1, stepFactor * magnitude);
-  const tickValues: number[] = [];
-
+  const tickValues = [0];
   for (let value = step; value <= maximum; value += step) {
     tickValues.push(value);
   }
@@ -97,15 +96,22 @@ export default function ChartFrame({
       </figcaption>
       <div className="h-[292px] w-full" style={{ height }} role="img" aria-label={chartLabel}>
         <ParentSize debounceTime={80}>
-          {({ width }) =>
-            width > 0 ? (
+          {({ width }) => {
+            if (width <= 0) {
+              return null;
+            }
+
+            const labelMargin = Math.min(300, Math.max(160, width * 0.36));
+            const maxLabelLength = Math.floor((labelMargin - 32) / 7);
+
+            return (
               <XYChart
                 width={width}
                 height={height}
                 horizontal={horizontal}
                 margin={
                   horizontal
-                    ? { top: 8, right: 12, bottom: 30, left: 164 }
+                    ? { top: 8, right: 12, bottom: 30, left: labelMargin }
                     : { top: 8, right: 12, bottom: 34, left: 42 }
                 }
                 theme={chartTheme}
@@ -129,8 +135,12 @@ export default function ChartFrame({
                     />
                     <Axis
                       orientation="left"
-                      tickFormat={value => truncateLabel(String(value))}
-                      tickLabelProps={() => ({ ...axisLabelProps(), dx: '-1em' })}
+                      tickFormat={value => truncateLabel(String(value), maxLabelLength)}
+                      tickLabelProps={() => ({
+                        ...axisLabelProps(),
+                        dx: '-1em',
+                        style: { whiteSpace: 'nowrap' },
+                      })}
                       hideAxisLine
                       hideTicks
                     />
@@ -158,9 +168,9 @@ export default function ChartFrame({
                   renderTooltip={({ tooltipData }) => {
                     const datum = tooltipData?.nearestDatum?.datum;
                     return datum ? (
-                      <div className="border-rule bg-paper-raised text-ink border px-3 py-2 text-xs">
+                      <div className="border-rule bg-paper-raised text-ink flex flex-col gap-0.5 border px-2.5 py-1.5 text-xs">
                         <strong>{datum.label}</strong>
-                        <span className="ml-2 tabular-nums">
+                        <span className="text-muted tabular-nums">
                           {datum.value}
                           {tooltipValueSuffix}
                         </span>
@@ -169,8 +179,8 @@ export default function ChartFrame({
                   }}
                 />
               </XYChart>
-            ) : null
-          }
+            );
+          }}
         </ParentSize>
       </div>
     </figure>
