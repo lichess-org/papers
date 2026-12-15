@@ -11,21 +11,6 @@
   huggingface   = {https://huggingface.co/OpenSI/cognitive_AI_chess},
 }
 
-@misc{rigaki2026bookpredictinghumanchess,
-      title={Out of Book: Predicting Human Chess Moves When Opening Theory Disappears}, 
-      author={Maria Rigaki and Sebastian Garcia},
-      year={2026},
-      eprint={2612.07598},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-abstract = {Models trained on millions of online chess games can predict which move a human player of a given rating will choose. Standard chess, however, rewards memorization of opening theory, making it unclear how well these models generalize beyond familiar openings. We study this question in Chess960, a variant that randomizes the starting position of the pieces behind the pawns, reducing the usefulness of memorized opening lines. This setting allows us to examine whether better in-distribution prediction translates into better zero-shot transfer and adaptation. Comparing the same Lichess players in both variants, we find that Maia-3 predicts Chess960 moves markedly worse, with perplexity 1.6 to 1.9 times as high. Larger versions of the model predict standard chess better but Chess960 worse. This reversal is concentrated in the first 10 plies (five moves by each player), which standard evaluations exclude. Despite poorer zero-shot transfer, larger models adapt better: the largest model, fine-tuned on 256 Chess960 training games, outperforms the smallest model, fine-tuned on 65,536 games. Improvements extend to new players and previously unseen starting positions, with little loss in standard chess prediction. We introduce held-out test sets as a benchmark for human-move prediction beyond familiar openings.},
-affiliation = {Czech Technical University in Prague},
-keywords = {Human behavior modeling, chess, distribution shift, transfer learning, fine-tuning},
-code = {https://anonymous.4open.science/r/chess960-maia-code-5767/},
-todo = {preprint mentions the work being under review at IEEE. Make sure to replace code entry with github link.},
-      url={https://arxiv.org/abs/2612.07598}, 
-}
-
 @thesis{adolfsson:2025:self-trained-engine-for-chess-variant,
   title         = {A self-trained engine for a chess variant},
   author        = {Adolfsson, Hannes and Lewis, David and Rahmn, Anton and Rajamäe, Sigge and Rungardt, Edvin and Tafani, Marco},
@@ -3366,6 +3351,21 @@ todo = {preprint mentions the work being under review at IEEE. Make sure to repl
   keywords      = {Training;Measurement;Analytical models;Logistic regression;Accuracy;Focusing;Psychology;Games;Predictive models;Time factors;Logistic regression;machine learning;predictive modeling},
   affiliation   = {De La Salle University; University of the Philippines Diliman},
   pdf           = {https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10879733},
+}
+
+@misc{rigaki:2026:out-of-book-predicting-human-chess-moves-when-opening-theory-disappears,
+  title         = {Out of Book: Predicting Human Chess Moves When Opening Theory Disappears},
+  author        = {Maria Rigaki and Sebastian Garcia},
+  year          = {2026},
+  eprint        = {2612.07598},
+  url           = {https://arxiv.org/abs/2612.07598},
+  abstract      = {Models trained on millions of online chess games can predict which move a human player of a given rating will choose. Standard chess, however, rewards memorization of opening theory, making it unclear how well these models generalize beyond familiar openings. We study this question in Chess960, a variant that randomizes the starting position of the pieces behind the pawns, reducing the usefulness of memorized opening lines. This setting allows us to examine whether better in-distribution prediction translates into better zero-shot transfer and adaptation. Comparing the same Lichess players in both variants, we find that Maia-3 predicts Chess960 moves markedly worse, with perplexity 1.6 to 1.9 times as high. Larger versions of the model predict standard chess better but Chess960 worse. This reversal is concentrated in the first 10 plies (five moves by each player), which standard evaluations exclude. Despite poorer zero-shot transfer, larger models adapt better: the largest model, fine-tuned on 256 Chess960 training games, outperforms the smallest model, fine-tuned on 65,536 games. Improvements extend to new players and previously unseen starting positions, with little loss in standard chess prediction. We introduce held-out test sets as a benchmark for human-move prediction beyond familiar openings.},
+  keywords      = {Human behavior modeling, chess, distribution shift, transfer learning, fine-tuning},
+  affiliation   = {Czech Technical University in Prague},
+  code          = {https://anonymous.4open.science/r/chess960-maia-code-5767/},
+  todo          = {preprint mentions the work being under review at IEEE. Make sure to replace code entry with github link.},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LG},
 }
 
 @inproceedings{rigaux:2024:enhancing-chess-reinforcement-learning-with-graph-representation,
