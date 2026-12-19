@@ -11,22 +11,6 @@
   huggingface   = {https://huggingface.co/OpenSI/cognitive_AI_chess},
 }
 
-@inproceedings{
-narayanan2026when,
-title={When Novices Teach Better: Skill-Level Effects in Behavioral Cloning},
-author={Saumik Narayanan and Kassa Korley and Siddhartha Sen and Chien-Ju Ho},
-booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
-year={2026},
-website = {https://neurips.cc/virtual/2026/loc/sydney/poster/151198},
-laysummary  = {AI systems are often trained to make sequential decisions by copying examples of how people act, an approach known as behavioral cloning. The usual assumption is that learning from experts produces better AI models. We show that this is not always true. When training data is limited, expert behavior can be difficult to copy because mistakes in imitating expert decisions can have larger consequences (e.g., a professional racecar driver drives quickly around tight curves, but this is only faster if you don't crash on the curve!). We test this idea in simulated movement tasks, chess, and racing, and introduce a measure called fragility to capture how severely a strategy is harmed by mistakes. We also show that training first on a mixture that includes lower-skill examples, then gradually focusing on higher-skill examples, can improve performance. These results could help researchers choose cheaper, more useful training data instead of automatically discarding non-expert examples.},
-abstract = {Behavioral cloning (BC), which trains models to replicate behavior from offline demonstrations, is a common approach in reinforcement learning. Several prior works argue that BC requires expert demonstrations and performs poorly when trained on low-skill or suboptimal data. We challenge this assumption by showing that, in certain regimes, training on low-skill demonstrations can yield models that outperform those trained on high-skill data. Since expert data is often costly and scarce, while low-skill data is cheaper and more abundant, this finding has important practical implications. To explain the result, we introduce a measure that quantifies the \emph{resilience} of a policy—its ability to maintain reward under random perturbations—and show that resilience aligns with observed performance differences. Building on this insight, we introduce a new skill-based training curricula—structuring the training process according to policy skill levels—and show consistently improve BC performance compared to treating all data uniformly or filtering for experts. We validate our findings in a synthetic environment and using human data from Chess and Racing, showing consistency across domains.},
-keywords = {Behavioral Cloning, Suboptimal Demonstrations},
-tldr = {We show that training BC models on on low-skill demonstrations can yield models that outperform those trained on high-skill data.},
-note = {Also submitted to ICLR 2026: https://openreview.net/forum?id=I80at0vIk2 Keywords from that entry},
-todo = {code repos currently private: https://github.com/saumikn/low-skill-learning and https://github.com/saumikn/curricula-teaching},
-url={https://openreview.net/forum?id=cELixXL3SO}
-}
-
 @thesis{adolfsson:2025:self-trained-engine-for-chess-variant,
   title         = {A self-trained engine for a chess variant},
   author        = {Adolfsson, Hannes and Lewis, David and Rahmn, Anton and Rajamäe, Sigge and Rungardt, Edvin and Tafani, Marco},
@@ -2877,6 +2861,21 @@ url={https://openreview.net/forum?id=cELixXL3SO}
   todo          = {check if https://www.proquest.com/openview/d7f3c4cf58e5de97c545694c452a2f9f/1 related. Get access.},
   archiveprefix = {arXiv},
   primaryclass  = {cs.AI},
+}
+
+@inproceedings{narayanan:2026:when-novices-teach-better-skill-level-effects-in-behavioral-cloning,
+  title         = {When Novices Teach Better: Skill-Level Effects in Behavioral Cloning},
+  author        = {Saumik Narayanan and Kassa Korley and Siddhartha Sen and Chien-Ju Ho},
+  year          = {2026},
+  booktitle     = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  url           = {https://openreview.net/forum?id=cELixXL3SO},
+  note          = {Also submitted to ICLR 2026: https://openreview.net/forum?id=I80at0vIk2 Keywords from that entry},
+  tldr          = {We show that training BC models on on low-skill demonstrations can yield models that outperform those trained on high-skill data.},
+  abstract      = {Behavioral cloning (BC), which trains models to replicate behavior from offline demonstrations, is a common approach in reinforcement learning. Several prior works argue that BC requires expert demonstrations and performs poorly when trained on low-skill or suboptimal data. We challenge this assumption by showing that, in certain regimes, training on low-skill demonstrations can yield models that outperform those trained on high-skill data. Since expert data is often costly and scarce, while low-skill data is cheaper and more abundant, this finding has important practical implications. To explain the result, we introduce a measure that quantifies the \emph{resilience} of a policy—its ability to maintain reward under random perturbations—and show that resilience aligns with observed performance differences. Building on this insight, we introduce a new skill-based training curricula—structuring the training process according to policy skill levels—and show consistently improve BC performance compared to treating all data uniformly or filtering for experts. We validate our findings in a synthetic environment and using human data from Chess and Racing, showing consistency across domains.},
+  keywords      = {Behavioral Cloning, Suboptimal Demonstrations},
+  website       = {https://neurips.cc/virtual/2026/loc/sydney/poster/151198},
+  todo          = {code repos currently private: https://github.com/saumikn/low-skill-learning and https://github.com/saumikn/curricula-teaching},
+  laysummary    = {AI systems are often trained to make sequential decisions by copying examples of how people act, an approach known as behavioral cloning. The usual assumption is that learning from experts produces better AI models. We show that this is not always true. When training data is limited, expert behavior can be difficult to copy because mistakes in imitating expert decisions can have larger consequences (e.g., a professional racecar driver drives quickly around tight curves, but this is only faster if you don't crash on the curve!). We test this idea in simulated movement tasks, chess, and racing, and introduce a measure called fragility to capture how severely a strategy is harmed by mistakes. We also show that training first on a mixture that includes lower-skill examples, then gradually focusing on higher-skill examples, can improve performance. These results could help researchers choose cheaper, more useful training data instead of automatically discarding non-expert examples.},
 }
 
 @inproceedings{nguyen:2025:comparison-of-effects-of-model-adaptation-techniques-on-large-language-models-for-non-linguistic-linguistic-tasks,
