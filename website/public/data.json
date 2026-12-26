@@ -2638,6 +2638,23 @@
     }
   },
   {
+    "id": "li:2026:collaborative-ai-agents-uncover-compact-symbolic-patterns-in-human-behaviour",
+    "entryType": "misc",
+    "fields": {
+      "abstract": "Discovering concise and generalizable mathematical laws governing human behaviour remains a fundamental challenge due to its inherent complexity, stochasticity, and contextual dependence. Although growing observational data offer unprecedented opportunities for equation discovery, identifying meaningful mathematical structures and validating their scientific significance remain difficult, particularly when ground-truth equations are unknown. Here we present HUME (Human Understanding through Multi-agent Exploration), a collaborative framework that integrates dynamic multi-agent equation discovery with human-machine scientific validation. HUME coordinates specialized agents through adaptive strategies and asynchronous collaboration, enabling diverse exploration guided by physical priors and hierarchical equation structures. A configurable scientific validation protocol further combines numerical accuracy, reconstruction of emergent phenomena, symbolic interpretation, and cross-domain generalization to assess candidate equations beyond predictive fitting. Across six equation discovery benchmarks, HUME outperforms thirteen competing methods while maintaining compact equations and robustness to noise. Applied to real-world behaviour, HUME discovers an interpretable car-following equation that reproduces collective traffic waves and transfers to pedestrian dynamics. It further identifies a mathematical structure underlying bursty chess decision-making that generalizes to human communication and autonomous AI agent activity, revealing distinctive temporal patterns in machine-generated behaviour. These findings establish HUME as a promising framework for discovering and evaluating transferable mathematical regularities across complex behavioural systems.",
+      "affiliation": "Jilin University; Beijing Normal University",
+      "archiveprefix": "arXiv",
+      "author": "Qifei Li and Jiaxu Cui and Nachuan Xing and Yang Yu and Qipeng Wang and Weiting Liu and Qiuyang Huang and Xuemin Zhang and Bo Yang",
+      "eprint": "2612.01742",
+      "keywords": "Human behaviour, Equation discovery, Agent collaboration, AI agents, Scientific verification",
+      "primaryclass": "cs.AI",
+      "title": "Collaborative AI agents uncover compact symbolic patterns in human behaviour",
+      "todo": "locate code. potentially email authors",
+      "url": "https://arxiv.org/abs/2612.01742",
+      "year": "2026"
+    }
+  },
+  {
     "id": "li:2026:tracking-vs-deciding-dual-capability-bottleneck-in-searchless-chess-transformers",
     "entryType": "misc",
     "fields": {
@@ -3409,6 +3426,24 @@
     }
   },
   {
+    "id": "narayanan:2026:when-novices-teach-better-skill-level-effects-in-behavioral-cloning",
+    "entryType": "inproceedings",
+    "fields": {
+      "abstract": "Behavioral cloning (BC), which trains models to replicate behavior from offline demonstrations, is a common approach in reinforcement learning. Several prior works argue that BC requires expert demonstrations and performs poorly when trained on low-skill or suboptimal data. We challenge this assumption by showing that, in certain regimes, training on low-skill demonstrations can yield models that outperform those trained on high-skill data. Since expert data is often costly and scarce, while low-skill data is cheaper and more abundant, this finding has important practical implications. To explain the result, we introduce a measure that quantifies the \\emph{resilience} of a policy—its ability to maintain reward under random perturbations—and show that resilience aligns with observed performance differences. Building on this insight, we introduce a new skill-based training curricula—structuring the training process according to policy skill levels—and show consistently improve BC performance compared to treating all data uniformly or filtering for experts. We validate our findings in a synthetic environment and using human data from Chess and Racing, showing consistency across domains.",
+      "author": "Saumik Narayanan and Kassa Korley and Siddhartha Sen and Chien-Ju Ho",
+      "booktitle": "The Fortieth Annual Conference on Neural Information Processing Systems",
+      "keywords": "Behavioral Cloning, Suboptimal Demonstrations",
+      "laysummary": "AI systems are often trained to make sequential decisions by copying examples of how people act, an approach known as behavioral cloning. The usual assumption is that learning from experts produces better AI models. We show that this is not always true. When training data is limited, expert behavior can be difficult to copy because mistakes in imitating expert decisions can have larger consequences (e.g., a professional racecar driver drives quickly around tight curves, but this is only faster if you don't crash on the curve!). We test this idea in simulated movement tasks, chess, and racing, and introduce a measure called fragility to capture how severely a strategy is harmed by mistakes. We also show that training first on a mixture that includes lower-skill examples, then gradually focusing on higher-skill examples, can improve performance. These results could help researchers choose cheaper, more useful training data instead of automatically discarding non-expert examples.",
+      "note": "Also submitted to ICLR 2026: https://openreview.net/forum?id=I80at0vIk2 Keywords from that entry",
+      "title": "When Novices Teach Better: Skill-Level Effects in Behavioral Cloning",
+      "tldr": "We show that training BC models on on low-skill demonstrations can yield models that outperform those trained on high-skill data.",
+      "todo": "code repos currently private: https://github.com/saumikn/low-skill-learning and https://github.com/saumikn/curricula-teaching",
+      "url": "https://openreview.net/forum?id=cELixXL3SO",
+      "website": "https://neurips.cc/virtual/2026/loc/sydney/poster/151198",
+      "year": "2026"
+    }
+  },
+  {
     "id": "nguyen:2025:comparison-of-effects-of-model-adaptation-techniques-on-large-language-models-for-non-linguistic-linguistic-tasks",
     "entryType": "inproceedings",
     "fields": {
@@ -4002,6 +4037,24 @@
       "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10879733",
       "title": "EloMetrics: Advanced Outcome Prediction for Chess Matches with Elo Ratings and Logistic Regression",
       "year": "2025"
+    }
+  },
+  {
+    "id": "rigaki:2026:out-of-book-predicting-human-chess-moves-when-opening-theory-disappears",
+    "entryType": "misc",
+    "fields": {
+      "abstract": "Models trained on millions of online chess games can predict which move a human player of a given rating will choose. Standard chess, however, rewards memorization of opening theory, making it unclear how well these models generalize beyond familiar openings. We study this question in Chess960, a variant that randomizes the starting position of the pieces behind the pawns, reducing the usefulness of memorized opening lines. This setting allows us to examine whether better in-distribution prediction translates into better zero-shot transfer and adaptation. Comparing the same Lichess players in both variants, we find that Maia-3 predicts Chess960 moves markedly worse, with perplexity 1.6 to 1.9 times as high. Larger versions of the model predict standard chess better but Chess960 worse. This reversal is concentrated in the first 10 plies (five moves by each player), which standard evaluations exclude. Despite poorer zero-shot transfer, larger models adapt better: the largest model, fine-tuned on 256 Chess960 training games, outperforms the smallest model, fine-tuned on 65,536 games. Improvements extend to new players and previously unseen starting positions, with little loss in standard chess prediction. We introduce held-out test sets as a benchmark for human-move prediction beyond familiar openings.",
+      "affiliation": "Czech Technical University in Prague",
+      "archiveprefix": "arXiv",
+      "author": "Maria Rigaki and Sebastian Garcia",
+      "code": "https://anonymous.4open.science/r/chess960-maia-code-5767/",
+      "eprint": "2612.07598",
+      "keywords": "Human behavior modeling, chess, distribution shift, transfer learning, fine-tuning",
+      "primaryclass": "cs.LG",
+      "title": "Out of Book: Predicting Human Chess Moves When Opening Theory Disappears",
+      "todo": "preprint mentions the work being under review at IEEE. Make sure to replace code entry with github link.",
+      "url": "https://arxiv.org/abs/2612.07598",
+      "year": "2026"
     }
   },
   {
