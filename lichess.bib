@@ -22,6 +22,19 @@
   affiliation   = {Chalmers University of Technology},
 }
 
+@misc{lyu2026agentforgetbenchbenchmarkdeletiongranularity,
+      title={AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory}, 
+      author={Qingchuan Lyu and Qinyong Wang},
+      year={2026},
+      eprint={2612.33038},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      abstract = {Agent memories go stale as the world changes, and every deletion in a harness acts at an object (one fact), event (one message), or association (file or group) granularity. When a granularity bundles outdated and valid facts, deleting it erases valid memory too, yet existing benchmarks rarely isolate granularity from policy. We introduce AgentForgetBench, spanning three natural streams (Lichess, Open Food Facts with simulated compaction, Pokemon Showdown), synthetic worlds, and three deployed-store audits (Graphiti mixing, MemMachine derived deletion, Mem0 editing). It holds policy proposals fixed across granularities and separates target removal from collateral loss on GLM-5.3 Flash, Muse Spark 1.3, and Qwen 3.5 9B. We find: (1) summary compaction causes retrieval loss even lossless rewriting cannot fix; (2) when an LLM edits multi-fact Mem0 entries, default prompts break down after three updates, whereas appending an explicit rule to update only changed facts lifts clean updates while keeping untouched facts; and (3) across four policies in synthetic worlds, granularity shifts outcomes more than policy choice, flips top rankings, and has no universal winner. Agent memory systems need traceable summaries and adaptive deletion scope, while forgetting benchmarks should declare deletion granularity and report targets, valid siblings, and collateral together. },
+      affiliation = {Meta Platforms, Inc.},
+      code = {https://github.com/QCLyu/agentforgetbench},
+      url={https://arxiv.org/abs/2612.33038}, 
+}
+
 @article{adorjan:2025:statistical-analysis-of-hungarian-board-game-sales,
   title         = {Statistical Analysis of Hungarian Board Game Sales},
   author        = {Adorján, Balázs and Bednárik, Éva},
